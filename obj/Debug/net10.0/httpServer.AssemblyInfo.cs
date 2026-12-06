@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("httpServer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+946dfecfd9ae547bb2da4a407620eab0e0002e19")]
 [assembly: System.Reflection.AssemblyProductAttribute("httpServer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("httpServer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

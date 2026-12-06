@@ -136,8 +136,10 @@ function renderTable() {
           document.getElementById('clearForm').click();
         }
         statusElement.textContent = 'Pošiljka je obrisana.';
+        showInfo(`Pošiljka ${shipment['Broj posiljke'] || ''} je uspješno obrisana.`, 'Pošiljka obrisana');
       } catch (error) {
         statusElement.textContent = error.message;
+        showInfo(error.message, 'Greška pri brisanju');
       }
     });
   });
@@ -214,10 +216,17 @@ form.addEventListener('submit', async event => {
     statusElement.textContent = isUpdate
       ? `Izmjene su spremljene u red ${editingRow}.`
       : `Pošiljka je spremljena u red ${result.row}.`;
+    showInfo(
+      isUpdate
+        ? `Podaci pošiljke su uspješno izmijenjeni u postojeći red ${editingRow}.`
+        : `Pošiljka je uspješno spremljena u red ${result.row}.`,
+      isUpdate ? 'Izmjena uspješna' : 'Pošiljka spremljena'
+    );
     editingRow = null;
     form.querySelector('button[type="submit"]').textContent = 'Upiši u tabelu';
   } catch (error) {
     statusElement.textContent = error.message;
+    showInfo(error.message, 'Greška pri spremanju');
   }
 });
 
@@ -243,9 +252,11 @@ document.getElementById('download').addEventListener('click', async () => {
     link.download = 'records.xlsx';
     link.click();
     URL.revokeObjectURL(url);
-    statusElement.textContent = 'Excel fajl je preuzet.';
+    statusElement.textContent = 'Kamera je zaustavljena.';
+    showInfo('Excel tabela je uspješno izvezena i preuzeta.', 'Excel izvezen');
   } catch (error) {
     statusElement.textContent = error.message;
+    showInfo(error.message, 'Greška pri exportu');
   }
 });
 
@@ -259,8 +270,10 @@ document.getElementById('clear').addEventListener('click', async () => {
     shipments = [];
     renderTable();
     statusElement.textContent = result.message;
+    showInfo(result.message, 'Tabela obrisana');
   } catch (error) {
     statusElement.textContent = error.message;
+    showInfo(error.message, 'Greška pri brisanju tabele');
   }
 });
 
@@ -272,6 +285,18 @@ function formatSkenirano(value) {
 
   const pad = number => String(number).padStart(2, '0');
   return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+const infoDialog = document.getElementById('infoDialog');
+const dialogTitle = document.getElementById('dialogTitle');
+const dialogMessage = document.getElementById('dialogMessage');
+
+document.getElementById('dialogClose').addEventListener('click', () => infoDialog.close());
+
+function showInfo(message, title = 'Informacija') {
+  dialogTitle.textContent = title;
+  dialogMessage.textContent = message;
+  infoDialog.showModal();
 }
 
 loadShipments();

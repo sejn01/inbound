@@ -150,13 +150,35 @@ public sealed class ExcelAppendService
     {
         if (File.Exists(Path))
         {
+            RemoveLegacyReceivedColumn();
             return;
         }
 
         using var workbook = new XLWorkbook();
-        var worksheet = workbook.Worksheets.Add("Records");
-        worksheet.Cell(1, 1).Value = "Primljeno UTC";
-        worksheet.Cell(1, 1).Style.Font.Bold = true;
+        workbook.Worksheets.Add("Records");
+        workbook.SaveAs(Path);
+    }
+
+    private void RemoveLegacyReceivedColumn()
+    {
+        using var workbook = new XLWorkbook(Path);
+        var worksheet = workbook.Worksheets.FirstOrDefault(x => x.Name == "Records");
+        if (worksheet == null)
+        {
+            return;
+        }
+
+        var lastColumn = worksheet.LastColumnUsed()?.ColumnNumber() ?? 0;
+        for (var column = 1; column <= lastColumn; column++)
+        {
+            if (string.Equals(worksheet.Cell(1, column).GetString(), "Primljeno UTC", StringComparison.OrdinalIgnoreCase))
+            {
+                worksheet.Column(column).Delete();
+                break;
+            }
+        }
+
+        worksheet.Row(1).Style.Font.Bold = true;
         worksheet.Row(1).Style.Fill.BackgroundColor = XLColor.LightGray;
         workbook.SaveAs(Path);
     }
@@ -267,8 +289,7 @@ public sealed class ExcelAppendService
 
                 using var workbook = new XLWorkbook();
                 var worksheet = workbook.Worksheets.Add("Records");
-                worksheet.Cell(1, 1).Value = "Primljeno UTC";
-                worksheet.Cell(1, 1).Style.Font.Bold = true;
+                worksheet.Row(1).Style.Font.Bold = true;
                 worksheet.Row(1).Style.Fill.BackgroundColor = XLColor.LightGray;
                 workbook.SaveAs(Path);
             });

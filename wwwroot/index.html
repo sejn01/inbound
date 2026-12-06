@@ -23,12 +23,18 @@
     input { width: 100%; padding: 10px 11px; border: 1px solid #bcc7d6; border-radius: 8px; }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     label { display: grid; gap: 6px; font-weight: 700; }
-    #status { min-height: 24px; font-weight: 700; }
+    #status { display: none; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
     th, td { border-bottom: 1px solid #dde4ec; padding: 10px; text-align: left; white-space: nowrap; }
     th { background: #f5f8fb; }
     .empty { color: #667085; text-align: center; }
+    dialog { width: min(420px, calc(100vw - 32px)); border: 0; border-radius: 14px; padding: 0; box-shadow: 0 20px 60px #1c2c3a55; }
+    dialog::backdrop { background: #17203388; }
+    .dialog-content { padding: 22px; }
+    .dialog-content h2 { margin-bottom: 8px; }
+    .dialog-content p { margin: 0 0 18px; line-height: 1.5; }
+    .dialog-actions { display: flex; justify-content: flex-end; }
     @media (max-width: 760px) { .layout, .form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -90,8 +96,18 @@
         </table>
       </div>
     </section>
+
+    <dialog id="infoDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-content">
+        <h2 id="dialogTitle">Informacija</h2>
+        <p id="dialogMessage"></p>
+        <div class="dialog-actions">
+          <button id="dialogClose" class="primary" type="button">U redu</button>
+        </div>
+      </div>
+    </dialog>
   </main>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

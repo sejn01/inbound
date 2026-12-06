@@ -37,6 +37,6 @@ C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\httpServer.p
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\httpServer.genruntimeconfig.cache
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\ref\httpServer.dll
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\httpServer.staticwebassets.runtime.json
-C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\compressed\a5i9fkxxua-{0}-yk4mxzkptz-yk4mxzkptz.gz
-C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\compressed\cf14ab2qrs-{0}-e556lp8yre-e556lp8yre.gz
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\httpServer.sourcelink.json
+C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\compressed\a5i9fkxxua-{0}-on3r1no9d0-on3r1no9d0.gz
+C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\compressed\cf14ab2qrs-{0}-3vaaofishp-3vaaofishp.gz
