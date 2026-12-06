@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\vojop\\OneDrive\\Desktop\\vscode\\httpServer\\httpServer.csproj": {}
+    "C:\\inbound\\httpServer.csproj": {}
   },
   "projects": {
-    "C:\\Users\\vojop\\OneDrive\\Desktop\\vscode\\httpServer\\httpServer.csproj": {
+    "C:\\inbound\\httpServer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\vojop\\OneDrive\\Desktop\\vscode\\httpServer\\httpServer.csproj",
+        "projectUniqueName": "C:\\inbound\\httpServer.csproj",
         "projectName": "httpServer",
-        "projectPath": "C:\\Users\\vojop\\OneDrive\\Desktop\\vscode\\httpServer\\httpServer.csproj",
-        "packagesPath": "C:\\Users\\vojop\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\vojop\\OneDrive\\Desktop\\vscode\\httpServer\\obj\\",
+        "projectPath": "C:\\inbound\\httpServer.csproj",
+        "packagesPath": "C:\\Users\\PC\\.nuget\\packages\\",
+        "outputPath": "C:\\inbound\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\vojop\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\PC\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"

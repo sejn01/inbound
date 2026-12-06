@@ -4,43 +4,147 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QR skener i pošiljke</title>
+  <meta name="theme-color" content="#eef3f8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pošiljke">
+  <link rel="icon" type="image/svg+xml" href="/forklift.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    const savedTheme = localStorage.getItem('shipment-theme');
+    document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme
+      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
-    :root { font-family: system-ui, sans-serif; color: #152033; background: #eef3f8; }
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      background: #eef3f8;
+      --page-bg: #eef3f8;
+      --text: #24334a;
+      --card-bg: #fff;
+      --card-shadow: #dbe3ef;
+      --border: #dde4ec;
+      --table-head-bg: #f5f8fb;
+      --muted: #667085;
+      --input-bg: #fff;
+      --button-bg: #e8edf3;
+      --button-text: #24334a;
+      --toggle-track: #dce4ee;
+      --toggle-thumb: #fff;
+      --toggle-active-icon: #b56b08;
+      --toggle-inactive-icon: #68778a;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      background: #111827;
+      --page-bg: #111827;
+      --text: #d3deeb;
+      --card-bg: #1f2937;
+      --card-shadow: #080d1666;
+      --border: #3a4657;
+      --table-head-bg: #283548;
+      --muted: #a7b3c4;
+      --input-bg: #182232;
+      --button-bg: #374457;
+      --button-text: #d3deeb;
+      --toggle-track: #344155;
+      --toggle-thumb: #a9bad0;
+      --toggle-active-icon: #253247;
+      --toggle-inactive-icon: #c2cede;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; }
+    :root { transition: background-color 320ms ease; }
+    body, .card, button, input, th, td, .empty, dialog, .theme-toggle svg {
+      transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+    }
+    body { margin: 0; color: var(--text); background: var(--page-bg); }
     main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
-    h1 { margin: 0 0 16px; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    h1 { margin: 0; }
     h2 { margin-top: 0; }
-    .card { background: white; border-radius: 14px; padding: 18px; margin: 12px 0; box-shadow: 0 4px 18px #dbe3ef; }
+    .card { background: var(--card-bg); border-radius: 14px; padding: 18px; margin: 12px 0; box-shadow: 0 4px 18px var(--card-shadow); }
     .layout { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 16px; }
     #reader { max-width: 420px; margin-top: 10px; }
     .actions, .form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    button { border: 0; border-radius: 8px; padding: 11px 14px; font-weight: 700; cursor: pointer; }
+    button { border: 0; border-radius: 8px; padding: 11px 14px; font-weight: 700; cursor: pointer; background: var(--button-bg); color: var(--button-text); }
     button:disabled { opacity: .55; cursor: not-allowed; }
     .primary { background: #1769aa; color: white; }
     .danger { background: #b42318; color: white; }
-    input { width: 100%; padding: 10px 11px; border: 1px solid #bcc7d6; border-radius: 8px; }
+    .theme-toggle {
+      position: relative;
+      display: inline-block;
+      width: 66px;
+      height: 36px;
+      padding: 0;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--toggle-track);
+    }
+    .theme-toggle::before {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--toggle-thumb);
+      box-shadow: 0 1px 4px #10182833;
+      content: "";
+      transition: transform 320ms cubic-bezier(.2, .8, .2, 1), background-color 320ms ease, box-shadow 320ms ease;
+    }
+    .theme-toggle svg { position: absolute; z-index: 1; top: 10px; width: 14px; height: 14px; }
+    .theme-toggle .sun-icon { left: 10px; color: var(--toggle-active-icon); }
+    .theme-toggle .moon-icon { right: 10px; color: var(--toggle-inactive-icon); }
+    :root[data-theme="dark"] .theme-toggle::before { transform: translateX(30px); }
+    :root[data-theme="dark"] .theme-toggle .sun-icon { color: var(--toggle-inactive-icon); }
+    :root[data-theme="dark"] .theme-toggle .moon-icon { color: var(--toggle-active-icon); }
+    @media (prefers-reduced-motion: reduce) {
+      :root, body, .card, button, input, th, td, .empty, dialog, .theme-toggle svg,
+      .theme-toggle::before {
+        transition-duration: 0.01ms;
+      }
+    }
+    input { width: 100%; padding: 10px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--input-bg); color: var(--text); }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     label { display: grid; gap: 6px; font-weight: 700; }
     #status { display: none; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { border-bottom: 1px solid #dde4ec; padding: 10px; text-align: left; white-space: nowrap; }
-    th { background: #f5f8fb; }
-    .empty { color: #667085; text-align: center; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px; text-align: left; white-space: nowrap; }
+    th { background: var(--table-head-bg); }
+    .empty { color: var(--muted); text-align: center; }
     dialog { width: min(420px, calc(100vw - 32px)); border: 0; border-radius: 14px; padding: 0; box-shadow: 0 20px 60px #1c2c3a55; }
     dialog::backdrop { background: #17203388; }
     .dialog-content { padding: 22px; }
     .dialog-content h2 { margin-bottom: 8px; }
     .dialog-content p { margin: 0 0 18px; line-height: 1.5; }
     .dialog-actions { display: flex; justify-content: flex-end; }
-    @media (max-width: 760px) { .layout, .form-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) {
+      .layout, .form-grid { grid-template-columns: 1fr; }
+      .page-header { align-items: flex-start; }
+      h1 { font-size: 1.5rem; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>QR skener i tabela pošiljki</h1>
+    <header class="page-header">
+      <h1>QR skener i tabela pošiljki</h1>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Prebaci na tamni način" title="Prebaci na tamni način" aria-pressed="false">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+        </svg>
+      </button>
+    </header>
 
     <div class="layout">
       <section class="card">
