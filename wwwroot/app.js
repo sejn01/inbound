@@ -1,4 +1,5 @@
 const statusElement = document.getElementById('status');
+const themeToggle = document.getElementById('themeToggle');
 const apiKeyInput = null;
 const API_KEY = 'promijeni-ovaj-api-kljuc';
 const form = document.getElementById('shipmentForm');
@@ -7,6 +8,22 @@ let scanner = null;
 let lastScanned = '';
 let shipments = [];
 let editingRow = null;
+
+function updateThemeToggle() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  const nextThemeLabel = isDark ? 'svijetli' : 'tamni';
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeToggle.setAttribute('aria-label', `Prebaci na ${nextThemeLabel} način`);
+  themeToggle.title = `Prebaci na ${nextThemeLabel} način`;
+}
+
+themeToggle.addEventListener('click', () => {
+  const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = nextTheme;
+  localStorage.setItem('shipment-theme', nextTheme);
+  updateThemeToggle();
+});
+updateThemeToggle();
 
 function apiHeaders() {
   return { 'Content-Type': 'application/json', 'X-API-Key': API_KEY };
