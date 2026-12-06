@@ -1,0 +1,82 @@
+[
+  {
+    "Prevoznik": "DHL",
+    "Posiljka": "Elektronski uređaji",
+    "Broj posiljke": "1001",
+    "Broj koleta": 1,
+    "Tezina": "1.5kg",
+    "Destinacija": "Sarajevo"
+  },
+  {
+    "Prevoznik": "GLS",
+    "Posiljka": "Odjeća",
+    "Broj posiljke": "1002",
+    "Broj koleta": 2,
+    "Tezina": "4.2kg",
+    "Destinacija": "Banja Luka"
+  },
+  {
+    "Prevoznik": "FedEx",
+    "Posiljka": "Dijelovi za mašine",
+    "Broj posiljke": "1003",
+    "Broj koleta": 3,
+    "Tezina": "12.8kg",
+    "Destinacija": "Mostar"
+  },
+  {
+    "Prevoznik": "UPS",
+    "Posiljka": "Medicinska oprema",
+    "Broj posiljke": "1004",
+    "Broj koleta": 1,
+    "Tezina": "3.1kg",
+    "Destinacija": "Zenica"
+  },
+  {
+    "Prevoznik": "DPD",
+    "Posiljka": "Knjige",
+    "Broj posiljke": "1005",
+    "Broj koleta": 4,
+    "Tezina": "8.5kg",
+    "Destinacija": "Tuzla"
+  },
+  {
+    "Prevoznik": "DHL",
+    "Posiljka": "Namještaj",
+    "Broj posiljke": "1006",
+    "Broj koleta": 2,
+    "Tezina": "18.0kg",
+    "Destinacija": "Bihać"
+  },
+  {
+    "Prevoznik": "GLS",
+    "Posiljka": "Hrana i piće",
+    "Broj posiljke": "1007",
+    "Broj koleta": 6,
+    "Tezina": "22.4kg",
+    "Destinacija": "Trebinje"
+  },
+  {
+    "Prevoznik": "UPS",
+    "Posiljka": "Auto dijelovi",
+    "Broj posiljke": "1008",
+    "Broj koleta": 3,
+    "Tezina": "9.7kg",
+    "Destinacija": "Bijeljina"
+  },
+  {
+    "Prevoznik": "FedEx",
+    "Posiljka": "Pakovanje za skladište",
+    "Broj posiljke": "1009",
+    "Broj koleta": 5,
+    "Tezina": "15.3kg",
+    "Destinacija": "Brčko"
+  },
+  {
+    "Prevoznik": "DPD",
+    "Posiljka": "Alati",
+    "Broj posiljke": "1010",
+    "Broj koleta": 2,
+    "Tezina": "6.9kg",
+    "Destinacija": "Goražde"
+  }
+]
