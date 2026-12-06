@@ -8,8 +8,7 @@
     ".NETCoreApp,Version=v10.0": {
       "httpServer/1.0.0": {
         "dependencies": {
-          "ClosedXML": "0.105.1",
-          "Microsoft.AspNetCore.OpenApi": "10.0.15"
+          "ClosedXML": "0.105.1"
         },
         "runtime": {
           "httpServer.dll": {}
@@ -65,25 +64,6 @@
           "lib/netstandard2.0/ExcelNumberFormat.dll": {
             "assemblyVersion": "1.1.0.0",
             "fileVersion": "1.1.0.0"
-          }
-        }
-      },
-      "Microsoft.AspNetCore.OpenApi/10.0.15": {
-        "dependencies": {
-          "Microsoft.OpenApi": "2.13.0"
-        },
-        "runtime": {
-          "lib/net10.0/Microsoft.AspNetCore.OpenApi.dll": {
-            "assemblyVersion": "10.0.15.0",
-            "fileVersion": "10.0.1526.53008"
-          }
-        }
-      },
-      "Microsoft.OpenApi/2.13.0": {
-        "runtime": {
-          "lib/net8.0/Microsoft.OpenApi.dll": {
-            "assemblyVersion": "2.13.0.0",
-            "fileVersion": "2.13.0.0"
           }
         }
       },
@@ -153,20 +133,6 @@
       "sha512": "sha512-R3BVHPs9O+RkExbZYTGT0+9HLbi8ZrNij1Yziyw6znd3J7P3uoIR07uwTLGOogtz1p6+0sna66eBoXu7tBiVQA==",
       "path": "excelnumberformat/1.1.0",
       "hashPath": "excelnumberformat.1.1.0.nupkg.sha512"
-    },
-    "Microsoft.AspNetCore.OpenApi/10.0.15": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-pptFDPMWyPDDtt68s/HsvLYeHJ0WQtntjyve6ztp/5MrLOEzdZvafYIyWSeErtexIGaB8XGYCnnUK8T/Vn4MwQ==",
-      "path": "microsoft.aspnetcore.openapi/10.0.15",
-      "hashPath": "microsoft.aspnetcore.openapi.10.0.15.nupkg.sha512"
-    },
-    "Microsoft.OpenApi/2.13.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-wavlgBYnn7uU/ZGhFHNl0UlDOlwz+6KRduKkqdCCbfxxANaQ1rmBpETVGdwXanAM6twQOxsvI3CBEGF4OScbeQ==",
-      "path": "microsoft.openapi/2.13.0",
-      "hashPath": "microsoft.openapi.2.13.0.nupkg.sha512"
     },
     "RBush.Signed/4.0.0": {
       "type": "package",

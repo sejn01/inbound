@@ -49,10 +49,6 @@
             "ClosedXML": {
               "target": "Package",
               "version": "[0.105.1, )"
-            },
-            "Microsoft.AspNetCore.OpenApi": {
-              "target": "Package",
-              "version": "[10.0.15, )"
             }
           },
           "imports": [

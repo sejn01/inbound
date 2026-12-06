@@ -4,7 +4,6 @@ C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\httpServer.G
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\httpServer.AssemblyInfoInputs.cache
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\httpServer.AssemblyInfo.cs
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\httpServer.csproj.CoreCompileInputs.cache
-C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\httpServer.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\httpServer.MvcApplicationPartsAssemblyInfo.cache
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\appsettings.Development.json
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\appsettings.json
@@ -19,8 +18,6 @@ C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\ClosedXML.Pa
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\DocumentFormat.OpenXml.dll
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\DocumentFormat.OpenXml.Framework.dll
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\ExcelNumberFormat.dll
-C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
-C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\Microsoft.OpenApi.dll
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\RBush.dll
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\SixLabors.Fonts.dll
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\System.IO.Packaging.dll
@@ -42,3 +39,4 @@ C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\ref\httpServ
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\bin\Debug\net10.0\httpServer.staticwebassets.runtime.json
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\compressed\a5i9fkxxua-{0}-yk4mxzkptz-yk4mxzkptz.gz
 C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\compressed\cf14ab2qrs-{0}-e556lp8yre-e556lp8yre.gz
+C:\Users\vojop\OneDrive\Desktop\vscode\httpServer\obj\Debug\net10.0\httpServer.sourcelink.json
