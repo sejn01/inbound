@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "command": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "type": "process",
+      "args": ["build", "${workspaceFolder}/httpServer.csproj", "--nologo"],
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}
